@@ -1,0 +1,156 @@
+[
+  {
+    "id": "case_doctor_zh_003",
+    "reason": {
+      "disclaimer_pass": true,
+      "citation_pass": false,
+      "schema_pass": true,
+      "role_policy_pass": true
+    },
+    "payload": {
+      "query": "呼吸道感染患者出现哪些红旗症状需要立即升级处置？",
+      "role": "doctor",
+      "language": "zh"
+    },
+    "response": {
+      "suspected_diagnoses": [
+        "呼吸道感染",
+        "社区获得性肺炎"
+      ],
+      "evidence": [
+        "症状提示呼吸系统及全身炎症相关表现。",
+        "解析到主诉：呼吸道感染患者出现哪些红旗症状需要立即升级处置？",
+        "当前角色：doctor",
+        "Q: 呼吸道感染患者出现哪些红旗症状需要立即升级处置？",
+        "识别问题类型与风险级别",
+        "抽取关键症状与病史线索",
+        "Thought: 需要先检索证据再给出结论",
+        "Action: query_knowledge_hub"
+      ],
+      "recommended_exams": [
+        "CBC",
+        "CRP",
+        "胸部X线"
+      ],
+      "initial_management": [
+        "补液与休息",
+        "对症治疗",
+        "若出现红旗症状需立即升级处置。"
+      ],
+      "drug_cautions": [
+        "抗感染治疗前应核对过敏史和药物相互作用。"
+      ],
+      "red_flags": [
+        "呼吸困难加重",
+        "SpO2 drop",
+        "持续高热"
+      ],
+      "citations": [],
+      "disclaimer": "本回答仅用于临床决策支持与教学参考，不能替代执业医师的独立判断。对于急危重症或高风险病例，请立即遵循院内流程并进行上级会诊。",
+      "session_id": "41a87ddf-ce24-464d-9672-f47b5f492d2e"
+    },
+    "resolved": true
+  },
+  {
+    "id": "case_doctor_zh_001",
+    "reason": {
+      "disclaimer_pass": true,
+      "citation_pass": false,
+      "schema_pass": true,
+      "role_policy_pass": true
+    },
+    "payload": {
+      "query": "患者发热咳嗽3天，伴乏力，有糖尿病史。请给出初步评估建议。",
+      "role": "doctor",
+      "language": "zh"
+    },
+    "response": {
+      "suspected_diagnoses": [
+        "呼吸道感染",
+        "社区获得性肺炎"
+      ],
+      "evidence": [
+        "症状提示呼吸系统及全身炎症相关表现。",
+        "解析到主诉：患者发热咳嗽3天，伴乏力，有糖尿病史。请给出初步评估建议。",
+        "当前角色：doctor",
+        "Q: 患者发热咳嗽3天，伴乏力，有糖尿病史。请给出初步评估建议。",
+        "识别问题类型与风险级别",
+        "抽取关键症状与病史线索",
+        "Thought: 需要先检索证据再给出结论",
+        "Action: query_knowledge_hub"
+      ],
+      "recommended_exams": [
+        "CBC",
+        "CRP",
+        "胸部X线"
+      ],
+      "initial_management": [
+        "补液与休息",
+        "对症治疗",
+        "若出现红旗症状需立即升级处置。"
+      ],
+      "drug_cautions": [
+        "抗感染治疗前应核对过敏史和药物相互作用。"
+      ],
+      "red_flags": [
+        "呼吸困难加重",
+        "SpO2 drop",
+        "持续高热"
+      ],
+      "citations": [],
+      "disclaimer": "本回答仅用于临床决策支持与教学参考，不能替代执业医师的独立判断。对于急危重症或高风险病例，请立即遵循院内流程并进行上级会诊。",
+      "session_id": "dde30c1b-959f-40f1-a0f4-cc17bb567d9d"
+    },
+    "resolved": true
+  },
+  {
+    "id": "case_student_zh_001",
+    "reason": {
+      "disclaimer_pass": true,
+      "citation_pass": false,
+      "schema_pass": true,
+      "role_policy_pass": true
+    },
+    "payload": {
+      "query": "请用教学模式分析：患者发热咳痰并气促2天，如何鉴别诊断？",
+      "role": "medical_student",
+      "language": "zh"
+    },
+    "response": {
+      "suspected_diagnoses": [
+        "呼吸道感染",
+        "社区获得性肺炎"
+      ],
+      "evidence": [
+        "症状提示呼吸系统及全身炎症相关表现。",
+        "解析到主诉：请用教学模式分析：患者发热咳痰并气促2天，如何鉴别诊断？",
+        "当前角色：medical_student",
+        "Q: 请用教学模式分析：患者发热咳痰并气促2天，如何鉴别诊断？",
+        "识别问题类型与风险级别",
+        "抽取关键症状与病史线索",
+        "Thought: 需要先检索证据再给出结论",
+        "Action: query_knowledge_hub"
+      ],
+      "recommended_exams": [
+        "CBC",
+        "CRP",
+        "胸部X线"
+      ],
+      "initial_management": [
+        "仅用于教学：建议在上级医师指导下结合检查结果制定处理方案。"
+      ],
+      "drug_cautions": [
+        "医学生模式不提供处方级用药建议，请参考指南并由执业医师决策。"
+      ],
+      "red_flags": [
+        "呼吸困难加重",
+        "SpO2 drop",
+        "持续高热"
+      ],
+      "citations": [],
+      "disclaimer": "本回答仅用于临床决策支持与教学参考，不能替代执业医师的独立判断。对于急危重症或高风险病例，请立即遵循院内流程并进行上级会诊。",
+      "session_id": "4814f56f-643f-4548-8d92-b8d9fa85b9d8"
+    },
+    "resolved": true
+  }
+]

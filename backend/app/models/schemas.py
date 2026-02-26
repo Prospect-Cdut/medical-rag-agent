@@ -14,6 +14,8 @@ class LoginRequest(BaseModel):
 class LoginResponse(BaseModel):
     access_token: str
     role: RoleType
+    token_type: str = "bearer"
+    expires_in: int = 0
 
 
 class ChatRequest(BaseModel):

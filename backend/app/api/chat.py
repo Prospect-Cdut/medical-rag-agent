@@ -3,11 +3,13 @@ from __future__ import annotations
 import json
 from collections.abc import AsyncGenerator
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Header, HTTPException
 from fastapi.responses import StreamingResponse
 
 from app.agents.medical_agent import MedicalAgent
+from app.core.config import settings
 from app.models.schemas import ChatRequest, ChatResponse, SessionHistoryResponse
+from app.services.auth_service import get_token_from_header, parse_token
 from app.services.disclaimer import maybe_add_disclaimer
 from app.services.policy_guard import enforce_role_policy
 from app.services.session_store import session_store
@@ -15,6 +17,17 @@ from app.services.slot_extractor import extract_medical_slots
 
 router = APIRouter(tags=["chat"])
 agent = MedicalAgent()
+
+
+def _enforce_auth_if_needed(payload: ChatRequest, authorization: str | None) -> None:
+    if not settings.require_auth_on_chat:
+        return
+
+    token = get_token_from_header(authorization)
+    claims = parse_token(token)
+    token_role = claims.get("role")
+    if token_role != payload.role:
+        raise HTTPException(status_code=403, detail="Token role does not match request role")
 
 
 async def _build_response(
@@ -57,7 +70,8 @@ def _persist_session(
 
 
 @router.post("/chat/ask", response_model=ChatResponse)
-async def ask(payload: ChatRequest) -> ChatResponse:
+async def ask(payload: ChatRequest, authorization: str | None = Header(default=None)) -> ChatResponse:
+    _enforce_auth_if_needed(payload, authorization)
     session_id = session_store.resolve_session_id(payload.session_id)
     history = session_store.get_history(session_id)
     result = await _build_response(payload, history)
@@ -67,7 +81,8 @@ async def ask(payload: ChatRequest) -> ChatResponse:
 
 
 @router.post("/chat/stream")
-async def stream(payload: ChatRequest) -> StreamingResponse:
+async def stream(payload: ChatRequest, authorization: str | None = Header(default=None)) -> StreamingResponse:
+    _enforce_auth_if_needed(payload, authorization)
     session_id = session_store.resolve_session_id(payload.session_id)
     history = session_store.get_history(session_id)
     result = await _build_response(payload, history)
@@ -111,4 +126,3 @@ async def get_history(session_id: str) -> SessionHistoryResponse:
 async def clear_history(session_id: str) -> dict[str, str | bool]:
     cleared = session_store.clear_history(session_id)
     return {"session_id": session_id, "cleared": cleared}
-

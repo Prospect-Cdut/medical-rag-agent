@@ -1,4 +1,6 @@
-﻿from app.services.mcp_client import MCPKnowledgeClient
+import asyncio
+
+from app.services.mcp_client import MCPKnowledgeClient
 
 
 def test_extract_references_from_markdown_deduplicates() -> None:
@@ -77,3 +79,37 @@ def test_extract_references_from_structured_content_uses_metadata_source_fallbac
     assert refs[0]["title"] == "Resp guideline"
     assert refs[0]["source"].endswith("临床诊疗指南-呼吸.pdf")
     assert refs[0]["snippet"] == "snippet-no-direct-source"
+
+
+def test_prepare_retry_query_removes_punctuation() -> None:
+    query = "患者发热、咳嗽3天，伴乏力。"
+    cleaned = MCPKnowledgeClient._prepare_retry_query(query)
+    assert cleaned == "患者发热咳嗽3天伴乏力"
+
+
+def test_query_knowledge_hub_retries_on_empty_result() -> None:
+    client = MCPKnowledgeClient()
+    calls: list[dict[str, object]] = []
+
+    async def fake_invoke_tool(tool_name: str, arguments: dict[str, object]) -> dict[str, object]:
+        calls.append(arguments)
+        if len(calls) == 1:
+            return {"structuredContent": {"citations": []}, "content": [{"type": "text", "text": ""}]}
+        return {
+            "structuredContent": {
+                "citations": [
+                    {
+                        "source": "docs/resp.pdf",
+                        "text_snippet": "evidence",
+                        "metadata": {"title": "Resp"},
+                    }
+                ]
+            }
+        }
+
+    client._invoke_tool = fake_invoke_tool  # type: ignore[method-assign]
+    refs = asyncio.run(client.query_knowledge_hub("患者发热、咳嗽3天，伴乏力。", top_k=5))
+    assert len(refs) == 1
+    assert refs[0]["source"] == "docs/resp.pdf"
+    assert len(calls) == 2
+    assert calls[1]["top_k"] == 8

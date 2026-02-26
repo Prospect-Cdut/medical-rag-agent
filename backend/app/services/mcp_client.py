@@ -147,32 +147,53 @@ class MCPKnowledgeClient:
         if effective_collection:
             arguments["collection"] = effective_collection
 
-        try:
-            result = await self._invoke_tool("query_knowledge_hub", arguments)
-        except Exception as exc:
-            logger.warning("MCP query_knowledge_hub failed, fallback to empty. error=%s", exc)
-            return []
+        attempt_args: list[dict[str, Any]] = [arguments]
+        retry_query = self._prepare_retry_query(query)
+        retry_top_k = max(top_k + 2, 8)
+        if retry_query:
+            retry_arguments: dict[str, Any] = {"query": retry_query, "top_k": retry_top_k}
+            if effective_collection:
+                retry_arguments["collection"] = effective_collection
+            attempt_args.append(retry_arguments)
 
-        refs = self._extract_references_from_structured_content(result)
-        if refs:
-            return refs
+        for current_arguments in attempt_args:
+            try:
+                result = await self._invoke_tool("query_knowledge_hub", current_arguments)
+            except Exception as exc:
+                logger.warning("MCP query_knowledge_hub failed, fallback to empty. error=%s", exc)
+                continue
 
-        raw_text = self._extract_text_content(result)
-        markdown_refs = self._extract_references_from_markdown(raw_text)
-        if markdown_refs:
-            return markdown_refs
+            refs = self._extract_references_from_structured_content(result)
+            if refs:
+                return refs
 
-        if raw_text:
-            snippet = " ".join(raw_text.split())[:220]
-            return [
-                {
-                    "title": "MCP retrieval result",
-                    "source": "mcp://query_knowledge_hub",
-                    "snippet": snippet,
-                }
-            ]
+            raw_text = self._extract_text_content(result)
+            markdown_refs = self._extract_references_from_markdown(raw_text)
+            if markdown_refs:
+                return markdown_refs
+
+            if raw_text:
+                snippet = " ".join(raw_text.split())[:220]
+                return [
+                    {
+                        "title": "MCP retrieval result",
+                        "source": "mcp://query_knowledge_hub",
+                        "snippet": snippet,
+                    }
+                ]
 
         return []
+
+    @staticmethod
+    def _prepare_retry_query(query: str) -> str | None:
+        compact = " ".join(query.split())
+        if not compact:
+            return None
+        punctuation = "，。！？；：、,.!?;:"
+        cleaned = compact.translate(str.maketrans("", "", punctuation)).strip()
+        if cleaned and cleaned != compact:
+            return cleaned
+        return None
 
     async def list_collections(self, include_stats: bool = True) -> str:
         result = await self._invoke_tool(

@@ -1491,6 +1491,19 @@ data/eval/
 
 每周使用 `docs/WEEKLY_REPORT_TEMPLATE.md` 固定输出：目标、完成项、指标、badcase、下周计划。
 
+### 2026-02-26 最新阶段状态表（补充）
+
+| 阶段 | 关键交付 | 当前状态 | 证据 |
+|------|----------|----------|------|
+| Phase 1：规范与骨架 | FastAPI/Next.js/MCP/基础测试 | 已完成 | `backend/tests`、`frontend`、`scripts/verify_e2e.ps1` |
+| Phase 2：核心链路 | LangGraph 最小编排、多轮、SSE、OCR 入库 | 已完成（MVP） | `backend/app/agents/medical_agent.py`、`/chat/history/*`、`/chat/stream`、OCR 入库日志（117 chunks） |
+| Phase 3：质量强化 | 全量评测、badcase 闭环、CI 覆盖 | 已完成（第一版） | `scripts/evaluate_mvp.py`、`scripts/badcase_loop.py`、`.github/workflows/backend-ci.yml` |
+| Phase 4：评测与交付 | Cohere 重排调参与生产能力补齐 | 进行中（可执行） | `scripts/tune_cohere_rerank.py`、JWT 鉴权与审计日志中间件 |
+
+补充说明：
+- `stdio` 在当前 Windows 环境仍有偶发不稳定，默认 `MCP_SERVER_MODE=direct`；后续需继续回归 `stdio`。
+- 全量评测最新一次结果为 8/8 通过（`data/eval/eval_results/eval_20260226_152832.json`）。
+
 ---
 
 ## 8. 可扩展性与未来展望
@@ -1538,3 +1551,4 @@ data/eval/
 | v0.3.2 | 2026-02-22 | 同步 Phase 2 MVP 进展：新增并落地 `session_store`（内存版）、`/chat/stream`（SSE）和 `/chat/history/*` 接口；更新模块清单与排期状态，保留 MCP 端到端工具调用阻塞项 |
 | v0.3.3 | 2026-02-23 | 同步开发进展：`medical_agent` 切换为 LangGraph 最小状态图编排；补充前端多轮与流式联调状态；新增 `test_medical_agent_graph.py`，后端测试通过 11/11 |
 | v0.3.4 | 2026-02-26 | 同步阶段状态表：MCP 端到端调用由“待验收”更新为“已通过（Windows 默认 direct，stdio 待回归）”；更新 Phase 2 状态日期；补充扫描版 PDF OCR 实测入库结果（117 chunks / 117 vectors） |
+| v0.3.5 | 2026-02-26 | 补充最新阶段状态表；新增全量评测/Badcase 闭环/Cohere 调参脚本；接入 JWT 鉴权与审计日志；新增 backend CI 与覆盖率统计 |

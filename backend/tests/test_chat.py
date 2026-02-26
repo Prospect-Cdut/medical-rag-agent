@@ -1,6 +1,7 @@
-from fastapi.testclient import TestClient
+﻿from fastapi.testclient import TestClient
 
 import app.api.chat as chat_api
+from app.core.config import settings
 from app.main import app
 
 
@@ -17,7 +18,7 @@ def test_chat_doctor_has_disclaimer_and_session_id(monkeypatch) -> None:
     response = client.post(
         "/api/v1/chat/ask",
         json={
-            "query": "患者发热咳嗽三天，伴有乏力",
+            "query": "Patient has fever and cough for 3 days with fatigue",
             "role": "doctor",
             "language": "zh",
         },
@@ -67,7 +68,7 @@ def test_chat_history_roundtrip(monkeypatch) -> None:
     ask_resp = client.post(
         "/api/v1/chat/ask",
         json={
-            "query": "患者咳嗽两周，夜间加重",
+            "query": "Night cough for 2 weeks",
             "role": "doctor",
             "language": "zh",
         },
@@ -93,7 +94,7 @@ def test_chat_stream_returns_sse_done(monkeypatch) -> None:
     resp = client.post(
         "/api/v1/chat/stream",
         json={
-            "query": "发热伴咳嗽，有慢性病史",
+            "query": "Fever and cough with chronic condition",
             "role": "doctor",
             "language": "zh",
         },
@@ -101,3 +102,31 @@ def test_chat_stream_returns_sse_done(monkeypatch) -> None:
     assert resp.status_code == 200
     assert "text/event-stream" in resp.headers.get("content-type", "")
     assert "data: [DONE]" in resp.text
+
+
+def test_chat_auth_enforced_when_enabled(monkeypatch) -> None:
+    _mock_mcp(monkeypatch)
+    monkeypatch.setattr(settings, "require_auth_on_chat", True)
+
+    client = TestClient(app)
+    no_auth = client.post(
+        "/api/v1/chat/ask",
+        json={"query": "test", "role": "doctor", "language": "zh"},
+    )
+    assert no_auth.status_code == 401
+
+    with_auth = client.post(
+        "/api/v1/chat/ask",
+        headers={"Authorization": "Bearer dev-token::doctor_demo::doctor"},
+        json={"query": "test", "role": "doctor", "language": "zh"},
+    )
+    assert with_auth.status_code == 200
+
+    bad_role = client.post(
+        "/api/v1/chat/ask",
+        headers={"Authorization": "Bearer dev-token::doctor_demo::doctor"},
+        json={"query": "test", "role": "researcher", "language": "zh"},
+    )
+    assert bad_role.status_code == 403
+
+    monkeypatch.setattr(settings, "require_auth_on_chat", False)

@@ -99,6 +99,43 @@ cd <your-workspace>\medical-rag-agent
 .\scripts\verify_e2e.ps1 -ApiBase http://localhost:8000 -RequireCitation
 ```
 
+## 评测与 badcase 闭环
+
+运行评测（基于 `data/eval/golden_test_set_v1.json`）：
+
+```powershell
+cd <your-workspace>\medical-rag-agent
+python scripts\evaluate_mvp.py --api-base http://localhost:8000
+```
+
+输出：
+- `data/eval/eval_results/eval_*.json`
+- `data/eval/badcase_collection.json`
+
+标记 badcase 已修复：
+
+```powershell
+python scripts\badcase_loop.py --mark-resolved case_doctor_zh_001 case_student_en_001
+```
+
+## Cohere 重排精调（实验脚本）
+
+> 在 MCP 侧切换 Cohere rerank 配置（开/关）后，分别运行下列脚本做 A/B 对比。
+
+```powershell
+cd <your-workspace>\medical-rag-agent\backend
+python ..\scripts\tune_cohere_rerank.py --dataset ..\data\eval\golden_test_set_v1.json --top-k-list 3,5,8,10
+```
+
+输出：
+- `data/eval/eval_results/cohere_tuning_report.json`
+
+## 认证与审计
+
+- 默认 `AUTH_MODE=dev`，可切换 `AUTH_MODE=jwt`
+- `REQUIRE_AUTH_ON_CHAT=true` 时，`/chat/ask` 和 `/chat/stream` 需要 Bearer token
+- 审计日志默认写入 `./logs/audit.jsonl`
+
 ## 新电脑初始化（Windows）
 
 1）准备兄弟仓库目录（推荐）：

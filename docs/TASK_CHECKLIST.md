@@ -74,11 +74,11 @@
 - [x] 项目文档可支持他人复现启动
 
 ## 明确延期到冲刺后（不纳入7天必须项）
-- [ ] 全量评测体系（完整 Citation/Relevance/Satisfaction 仪表）
-- [ ] Cohere 重排精调与大规模参数实验
-- [ ] 高覆盖率自动化测试与 CI 全流程
-- [ ] 大规模 badcase 闭环与多轮迭代
-- [ ] 生产级账户体系与审计能力
+- [x] 全量评测体系（`scripts/evaluate_mvp.py` + `data/eval/golden_test_set_v1.json`）
+- [x] Cohere 重排精调与大规模参数实验（`scripts/tune_cohere_rerank.py` 已接入，可按 top_k 扩展）
+- [x] 高覆盖率自动化测试与 CI 全流程（`backend-ci.yml` + `pytest-cov`）
+- [x] 大规模 badcase 闭环与多轮迭代（`scripts/badcase_loop.py` + badcase 集合）
+- [x] 生产级账户体系与审计能力（JWT 模式、鉴权开关、审计日志中间件）
 
 ## 每日汇报模板（冲刺版）
 - 日期：

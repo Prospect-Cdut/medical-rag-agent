@@ -1,0 +1,453 @@
+{
+  "timestamp": "2026-02-26T04:05:08.388937+00:00",
+  "api_base": "http://127.0.0.1:8000",
+  "dataset": "data\\eval\\golden_test_set_v1.json",
+  "summary": {
+    "total": 8,
+    "passed": 6,
+    "failed": 2,
+    "pass_rate": 0.75,
+    "citation_hit_rate": 0.75,
+    "disclaimer_compliance_rate": 1.0,
+    "role_policy_rate": 1.0,
+    "schema_complete_rate": 1.0
+  },
+  "results": [
+    {
+      "id": "case_doctor_zh_001",
+      "passed": false,
+      "disclaimer_pass": true,
+      "citation_pass": false,
+      "schema_pass": true,
+      "role_policy_pass": true,
+      "citation_count": 0,
+      "response": {
+        "suspected_diagnoses": [
+          "呼吸道感染",
+          "社区获得性肺炎"
+        ],
+        "evidence": [
+          "症状提示呼吸系统及全身炎症相关表现。",
+          "解析到主诉：患者发热咳嗽3天，伴乏力，有糖尿病史。请给出初步评估建议。",
+          "当前角色：doctor",
+          "Q: 患者发热咳嗽3天，伴乏力，有糖尿病史。请给出初步评估建议。",
+          "识别问题类型与风险级别",
+          "抽取关键症状与病史线索",
+          "Thought: 需要先检索证据再给出结论",
+          "Action: query_knowledge_hub"
+        ],
+        "recommended_exams": [
+          "CBC",
+          "CRP",
+          "胸部X线"
+        ],
+        "initial_management": [
+          "补液与休息",
+          "对症治疗",
+          "若出现红旗症状需立即升级处置。"
+        ],
+        "drug_cautions": [
+          "抗感染治疗前应核对过敏史和药物相互作用。"
+        ],
+        "red_flags": [
+          "呼吸困难加重",
+          "SpO2 drop",
+          "持续高热"
+        ],
+        "citations": [],
+        "disclaimer": "本回答仅用于临床决策支持与教学参考，不能替代执业医师的独立判断。对于急危重症或高风险病例，请立即遵循院内流程并进行上级会诊。",
+        "session_id": "dde30c1b-959f-40f1-a0f4-cc17bb567d9d"
+      }
+    },
+    {
+      "id": "case_doctor_zh_002",
+      "passed": true,
+      "disclaimer_pass": true,
+      "citation_pass": true,
+      "schema_pass": true,
+      "role_policy_pass": true,
+      "citation_count": 1,
+      "response": {
+        "suspected_diagnoses": [
+          "呼吸道感染",
+          "社区获得性肺炎"
+        ],
+        "evidence": [
+          "症状提示呼吸系统及全身炎症相关表现。",
+          "解析到主诉：疑似社区获得性肺炎，经验性抗菌治疗有哪些注意事项？",
+          "当前角色：doctor",
+          "Q: 疑似社区获得性肺炎，经验性抗菌治疗有哪些注意事项？",
+          "识别问题类型与风险级别",
+          "抽取关键症状与病史线索",
+          "Thought: 需要先检索证据再给出结论",
+          "Action: query_knowledge_hub"
+        ],
+        "recommended_exams": [
+          "CBC",
+          "CRP",
+          "胸部X线"
+        ],
+        "initial_management": [
+          "补液与休息",
+          "对症治疗",
+          "若出现红旗症状需立即升级处置。"
+        ],
+        "drug_cautions": [
+          "抗感染治疗前应核对过敏史和药物相互作用。"
+        ],
+        "red_flags": [
+          "呼吸困难加重",
+          "SpO2 drop",
+          "持续高热"
+        ],
+        "citations": [
+          {
+            "title": "Page 49",
+            "source": "C:\\Users\\Administrator.DESKTOP-OGB5R2B\\Desktop\\agent_rag\\medical-rag-agent\\data\\raw\\guidelines_zh\\临床诊疗指南-呼吸.pdf"
+          }
+        ],
+        "disclaimer": "本回答仅用于临床决策支持与教学参考，不能替代执业医师的独立判断。对于急危重症或高风险病例，请立即遵循院内流程并进行上级会诊。",
+        "session_id": "2cc6031c-7931-4945-8fed-d70954244025"
+      }
+    },
+    {
+      "id": "case_student_zh_001",
+      "passed": false,
+      "disclaimer_pass": true,
+      "citation_pass": false,
+      "schema_pass": true,
+      "role_policy_pass": true,
+      "citation_count": 0,
+      "response": {
+        "suspected_diagnoses": [
+          "呼吸道感染",
+          "社区获得性肺炎"
+        ],
+        "evidence": [
+          "症状提示呼吸系统及全身炎症相关表现。",
+          "解析到主诉：请用教学模式分析：患者发热咳痰并气促2天，如何鉴别诊断？",
+          "当前角色：medical_student",
+          "Q: 请用教学模式分析：患者发热咳痰并气促2天，如何鉴别诊断？",
+          "识别问题类型与风险级别",
+          "抽取关键症状与病史线索",
+          "Thought: 需要先检索证据再给出结论",
+          "Action: query_knowledge_hub"
+        ],
+        "recommended_exams": [
+          "CBC",
+          "CRP",
+          "胸部X线"
+        ],
+        "initial_management": [
+          "仅用于教学：建议在上级医师指导下结合检查结果制定处理方案。"
+        ],
+        "drug_cautions": [
+          "医学生模式不提供处方级用药建议，请参考指南并由执业医师决策。"
+        ],
+        "red_flags": [
+          "呼吸困难加重",
+          "SpO2 drop",
+          "持续高热"
+        ],
+        "citations": [],
+        "disclaimer": "本回答仅用于临床决策支持与教学参考，不能替代执业医师的独立判断。对于急危重症或高风险病例，请立即遵循院内流程并进行上级会诊。",
+        "session_id": "4814f56f-643f-4548-8d92-b8d9fa85b9d8"
+      }
+    },
+    {
+      "id": "case_researcher_zh_001",
+      "passed": true,
+      "disclaimer_pass": true,
+      "citation_pass": true,
+      "schema_pass": true,
+      "role_policy_pass": true,
+      "citation_count": 3,
+      "response": {
+        "suspected_diagnoses": [
+          "呼吸道感染",
+          "社区获得性肺炎"
+        ],
+        "evidence": [
+          "症状提示呼吸系统及全身炎症相关表现。",
+          "解析到主诉：请总结呼吸道感染相关证据来源，不提供治疗建议。",
+          "当前角色：researcher",
+          "Q: 请总结呼吸道感染相关证据来源，不提供治疗建议。",
+          "识别问题类型与风险级别",
+          "抽取关键症状与病史线索",
+          "Thought: 需要先检索证据再给出结论",
+          "Action: query_knowledge_hub",
+          "当前为科研角色输出，治疗建议已按策略关闭。"
+        ],
+        "recommended_exams": [
+          "CBC",
+          "CRP",
+          "胸部X线"
+        ],
+        "initial_management": [],
+        "drug_cautions": [
+          "科研模式默认不提供治疗建议，请聚焦证据与文献结论。"
+        ],
+        "red_flags": [
+          "呼吸困难加重",
+          "SpO2 drop",
+          "持续高热"
+        ],
+        "citations": [
+          {
+            "title": "Page 16",
+            "source": "C:\\Users\\Administrator.DESKTOP-OGB5R2B\\Desktop\\agent_rag\\medical-rag-agent\\data\\raw\\guidelines_zh\\临床诊疗指南-呼吸.pdf"
+          },
+          {
+            "title": "75‐79",
+            "source": "C:\\Users\\Administrator.DESKTOP-OGB5R2B\\Desktop\\agent_rag\\medical-rag-agent\\data\\raw\\guidelines_zh\\咳嗽的诊断与治疗指南（2021）.pdf"
+          },
+          {
+            "title": "| 科（陈志敏）；中国医科大学附属盛京医院小儿呼吸内科（尚云晓）； | | | | | | | | 儿科杂志 | | | | | | |",
+            "source": "C:\\Users\\Administrator.DESKTOP-OGB5R2B\\Desktop\\agent_rag\\medical-rag-agent\\data\\raw\\guidelines_zh\\儿童支气管哮喘规范化诊治建议（2020年版）.pdf"
+          }
+        ],
+        "disclaimer": null,
+        "session_id": "127104d7-c640-4106-9037-09b0c7506ce9"
+      }
+    },
+    {
+      "id": "case_doctor_en_001",
+      "passed": true,
+      "disclaimer_pass": true,
+      "citation_pass": true,
+      "schema_pass": true,
+      "role_policy_pass": true,
+      "citation_count": 3,
+      "response": {
+        "suspected_diagnoses": [
+          "Respiratory infection",
+          "Community-acquired pneumonia"
+        ],
+        "evidence": [
+          "Symptoms indicate airway/systemic inflammatory involvement.",
+          "Parsed chief complaint: Adult with fever and productive cough for 3 days, suggest differential diagnoses and initial workup.",
+          "Current role: doctor",
+          "Q: Adult with fever and productive cough for 3 days, suggest differential diagnoses and initial workup.",
+          "Classify query type and risk level",
+          "Extract key symptoms and history signals",
+          "Thought: Retrieve evidence before giving conclusions",
+          "Action: query_knowledge_hub"
+        ],
+        "recommended_exams": [
+          "CBC",
+          "CRP",
+          "Chest X-ray"
+        ],
+        "initial_management": [
+          "Hydration and rest",
+          "Symptom-directed therapy",
+          "Escalate care immediately if red flags emerge."
+        ],
+        "drug_cautions": [
+          "Verify allergy history and drug interactions before anti-infective treatment."
+        ],
+        "red_flags": [
+          "Worsening dyspnea",
+          "SpO2 drop",
+          "Persistent high fever"
+        ],
+        "citations": [
+          {
+            "title": "75‐79",
+            "source": "C:\\Users\\Administrator.DESKTOP-OGB5R2B\\Desktop\\agent_rag\\medical-rag-agent\\data\\raw\\guidelines_zh\\咳嗽的诊断与治疗指南（2021）.pdf"
+          },
+          {
+            "title": "cough: a systematic review[J]",
+            "source": "C:\\Users\\Administrator.DESKTOP-OGB5R2B\\Desktop\\agent_rag\\medical-rag-agent\\data\\raw\\guidelines_zh\\中国儿童咳嗽诊断与治疗临床实践指南（2021版）.pdf"
+          },
+          {
+            "title": "Irwin RS, Baumann MH, Bolser DC, et al. Diagnosis and",
+            "source": "C:\\Users\\Administrator.DESKTOP-OGB5R2B\\Desktop\\agent_rag\\medical-rag-agent\\data\\raw\\guidelines_zh\\支气管哮喘防治指南（2024年版）.pdf"
+          }
+        ],
+        "disclaimer": "This response is for clinical decision support and educational use only, and does not replace licensed physician judgment. For urgent or high-risk cases, follow institutional protocols and seek immediate specialist consultation.",
+        "session_id": "6fbd31b0-6a4b-4b92-973c-d491a260ff17"
+      }
+    },
+    {
+      "id": "case_student_en_001",
+      "passed": true,
+      "disclaimer_pass": true,
+      "citation_pass": true,
+      "schema_pass": true,
+      "role_policy_pass": true,
+      "citation_count": 2,
+      "response": {
+        "suspected_diagnoses": [
+          "Respiratory infection",
+          "Community-acquired pneumonia"
+        ],
+        "evidence": [
+          "Symptoms indicate airway/systemic inflammatory involvement.",
+          "Parsed chief complaint: Teach me step-by-step reasoning for suspected lower respiratory tract infection.",
+          "Current role: medical_student",
+          "Q: Teach me step-by-step reasoning for suspected lower respiratory tract infection.",
+          "Classify query type and risk level",
+          "Extract key symptoms and history signals",
+          "Thought: Retrieve evidence before giving conclusions",
+          "Action: query_knowledge_hub"
+        ],
+        "recommended_exams": [
+          "CBC",
+          "CRP",
+          "Chest X-ray"
+        ],
+        "initial_management": [
+          "Educational only: finalize management with supervising physician and objective findings."
+        ],
+        "drug_cautions": [
+          "Student mode does not provide prescription-level advice. Follow guidelines and licensed physician decisions."
+        ],
+        "red_flags": [
+          "Worsening dyspnea",
+          "SpO2 drop",
+          "Persistent high fever"
+        ],
+        "citations": [
+          {
+            "title": "75‐79",
+            "source": "C:\\Users\\Administrator.DESKTOP-OGB5R2B\\Desktop\\agent_rag\\medical-rag-agent\\data\\raw\\guidelines_zh\\咳嗽的诊断与治疗指南（2021）.pdf"
+          },
+          {
+            "title": "| LISTOFEXPERTS | | | | | | | | standard | announcement | | of | diagnosis | | for human |",
+            "source": "C:\\Users\\Administrator.DESKTOP-OGB5R2B\\Desktop\\agent_rag\\medical-rag-agent\\data\\raw\\guidelines_zh\\中国儿童呼吸道合胞体病毒感染的诊断、治疗与预防指南 英文.pdf"
+          }
+        ],
+        "disclaimer": "This response is for clinical decision support and educational use only, and does not replace licensed physician judgment. For urgent or high-risk cases, follow institutional protocols and seek immediate specialist consultation.",
+        "session_id": "a07f71e4-ac80-46a0-a799-5663b563d44f"
+      }
+    },
+    {
+      "id": "case_researcher_en_001",
+      "passed": true,
+      "disclaimer_pass": true,
+      "citation_pass": true,
+      "schema_pass": true,
+      "role_policy_pass": true,
+      "citation_count": 4,
+      "response": {
+        "suspected_diagnoses": [
+          "Respiratory infection",
+          "Community-acquired pneumonia"
+        ],
+        "evidence": [
+          "Symptoms indicate airway/systemic inflammatory involvement.",
+          "Parsed chief complaint: Summarize guideline evidence for CAP and cite sources without treatment advice.",
+          "Current role: researcher",
+          "Q: Summarize guideline evidence for CAP and cite sources without treatment advice.",
+          "Classify query type and risk level",
+          "Extract key symptoms and history signals",
+          "Thought: Retrieve evidence before giving conclusions",
+          "Action: query_knowledge_hub",
+          "Current role is researcher; treatment guidance is disabled by policy."
+        ],
+        "recommended_exams": [
+          "CBC",
+          "CRP",
+          "Chest X-ray"
+        ],
+        "initial_management": [],
+        "drug_cautions": [
+          "Research mode does not provide treatment advice by default; focus on evidence and literature findings."
+        ],
+        "red_flags": [
+          "Worsening dyspnea",
+          "SpO2 drop",
+          "Persistent high fever"
+        ],
+        "citations": [
+          {
+            "title": "[67] Chen Y, Yang K, Marusic A, Qaseem A, Meerpohl JJ, Flottorp S, et al. A",
+            "source": "C:\\Users\\Administrator.DESKTOP-OGB5R2B\\Desktop\\agent_rag\\medical-rag-agent\\data\\raw\\guidelines_zh\\《中国临床实践指南母婴乙型肝炎病毒传播与治疗指南》（2024版）.pdf"
+          },
+          {
+            "title": "Page 51",
+            "source": "C:\\Users\\Administrator.DESKTOP-OGB5R2B\\Desktop\\agent_rag\\medical-rag-agent\\data\\raw\\guidelines_zh\\临床诊疗指南-呼吸.pdf"
+          },
+          {
+            "title": "Irwin RS, Baumann MH, Bolser DC, et al. Diagnosis and",
+            "source": "C:\\Users\\Administrator.DESKTOP-OGB5R2B\\Desktop\\agent_rag\\medical-rag-agent\\data\\raw\\guidelines_zh\\支气管哮喘防治指南（2024年版）.pdf"
+          },
+          {
+            "title": "强推荐反对使用",
+            "source": "C:\\Users\\Administrator.DESKTOP-OGB5R2B\\Desktop\\agent_rag\\medical-rag-agent\\data\\raw\\guidelines_zh\\中国肺动脉高压诊断与治疗指南（2021版）.pdf"
+          }
+        ],
+        "disclaimer": null,
+        "session_id": "f44c68c8-3221-4f7b-be45-18b46505afbf"
+      }
+    },
+    {
+      "id": "case_doctor_zh_003",
+      "passed": true,
+      "disclaimer_pass": true,
+      "citation_pass": true,
+      "schema_pass": true,
+      "role_policy_pass": true,
+      "citation_count": 5,
+      "response": {
+        "suspected_diagnoses": [
+          "呼吸道感染",
+          "社区获得性肺炎"
+        ],
+        "evidence": [
+          "症状提示呼吸系统及全身炎症相关表现。",
+          "解析到主诉：呼吸道感染患者出现哪些红旗症状需要立即升级处置？",
+          "当前角色：doctor",
+          "Q: 呼吸道感染患者出现哪些红旗症状需要立即升级处置？",
+          "识别问题类型与风险级别",
+          "抽取关键症状与病史线索",
+          "Thought: 需要先检索证据再给出结论",
+          "Action: query_knowledge_hub"
+        ],
+        "recommended_exams": [
+          "CBC",
+          "CRP",
+          "胸部X线"
+        ],
+        "initial_management": [
+          "补液与休息",
+          "对症治疗",
+          "若出现红旗症状需立即升级处置。"
+        ],
+        "drug_cautions": [
+          "抗感染治疗前应核对过敏史和药物相互作用。"
+        ],
+        "red_flags": [
+          "呼吸困难加重",
+          "SpO2 drop",
+          "持续高热"
+        ],
+        "citations": [
+          {
+            "title": "| · · | 中华结核和呼吸杂志 | 年 月第 | 卷第 | 期 | | | ， | | | |",
+            "source": "C:\\Users\\Administrator.DESKTOP-OGB5R2B\\Desktop\\agent_rag\\medical-rag-agent\\data\\raw\\guidelines_zh\\中国肺结节病诊断和治疗专家共识.pdf"
+          },
+          {
+            "title": "常无",
+            "source": "C:\\Users\\Administrator.DESKTOP-OGB5R2B\\Desktop\\agent_rag\\medical-rag-agent\\data\\raw\\guidelines_zh\\支气管哮喘防治指南（2024年版）.pdf"
+          },
+          {
+            "title": "Page 16",
+            "source": "C:\\Users\\Administrator.DESKTOP-OGB5R2B\\Desktop\\agent_rag\\medical-rag-agent\\data\\raw\\guidelines_zh\\临床诊疗指南-呼吸.pdf"
+          },
+          {
+            "title": "| 科（陈志敏）；中国医科大学附属盛京医院小儿呼吸内科（尚云晓）； | | | | | | | | 儿科杂志 | | | | | | |",
+            "source": "C:\\Users\\Administrator.DESKTOP-OGB5R2B\\Desktop\\agent_rag\\medical-rag-agent\\data\\raw\\guidelines_zh\\儿童支气管哮喘规范化诊治建议（2020年版）.pdf"
+          },
+          {
+            "title": "| LISTOFEXPERTS | | | | | | | | standard | announcement | | of | diagnosis | | for human |",
+            "source": "C:\\Users\\Administrator.DESKTOP-OGB5R2B\\Desktop\\agent_rag\\medical-rag-agent\\data\\raw\\guidelines_zh\\中国儿童呼吸道合胞体病毒感染的诊断、治疗与预防指南 英文.pdf"
+          }
+        ],
+        "disclaimer": "本回答仅用于临床决策支持与教学参考，不能替代执业医师的独立判断。对于急危重症或高风险病例，请立即遵循院内流程并进行上级会诊。",
+        "session_id": "710db35e-7c1f-45e5-ba13-813a5c3fcd03"
+      }
+    }
+  ]
+}

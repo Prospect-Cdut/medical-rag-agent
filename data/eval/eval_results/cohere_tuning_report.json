@@ -1,0 +1,166 @@
+{
+  "dataset": "data\\eval\\golden_test_set_v1.json",
+  "recommendation": "Pick top_k with highest citation_hit_rate, then compare with MCP-side Cohere rerank ON/OFF using same script output.",
+  "results": [
+    {
+      "top_k": 3,
+      "cases": 8,
+      "citation_hit_rate": 1.0,
+      "avg_citation_count": 1.75,
+      "details": [
+        {
+          "id": "case_doctor_zh_001",
+          "citation_count": 3
+        },
+        {
+          "id": "case_doctor_zh_002",
+          "citation_count": 1
+        },
+        {
+          "id": "case_student_zh_001",
+          "citation_count": 1
+        },
+        {
+          "id": "case_researcher_zh_001",
+          "citation_count": 2
+        },
+        {
+          "id": "case_doctor_en_001",
+          "citation_count": 1
+        },
+        {
+          "id": "case_student_en_001",
+          "citation_count": 2
+        },
+        {
+          "id": "case_researcher_en_001",
+          "citation_count": 1
+        },
+        {
+          "id": "case_doctor_zh_003",
+          "citation_count": 3
+        }
+      ]
+    },
+    {
+      "top_k": 5,
+      "cases": 8,
+      "citation_hit_rate": 1.0,
+      "avg_citation_count": 2.75,
+      "details": [
+        {
+          "id": "case_doctor_zh_001",
+          "citation_count": 5
+        },
+        {
+          "id": "case_doctor_zh_002",
+          "citation_count": 1
+        },
+        {
+          "id": "case_student_zh_001",
+          "citation_count": 3
+        },
+        {
+          "id": "case_researcher_zh_001",
+          "citation_count": 3
+        },
+        {
+          "id": "case_doctor_en_001",
+          "citation_count": 2
+        },
+        {
+          "id": "case_student_en_001",
+          "citation_count": 2
+        },
+        {
+          "id": "case_researcher_en_001",
+          "citation_count": 1
+        },
+        {
+          "id": "case_doctor_zh_003",
+          "citation_count": 5
+        }
+      ]
+    },
+    {
+      "top_k": 8,
+      "cases": 8,
+      "citation_hit_rate": 1.0,
+      "avg_citation_count": 3.375,
+      "details": [
+        {
+          "id": "case_doctor_zh_001",
+          "citation_count": 6
+        },
+        {
+          "id": "case_doctor_zh_002",
+          "citation_count": 2
+        },
+        {
+          "id": "case_student_zh_001",
+          "citation_count": 5
+        },
+        {
+          "id": "case_researcher_zh_001",
+          "citation_count": 4
+        },
+        {
+          "id": "case_doctor_en_001",
+          "citation_count": 2
+        },
+        {
+          "id": "case_student_en_001",
+          "citation_count": 2
+        },
+        {
+          "id": "case_researcher_en_001",
+          "citation_count": 1
+        },
+        {
+          "id": "case_doctor_zh_003",
+          "citation_count": 5
+        }
+      ]
+    },
+    {
+      "top_k": 10,
+      "cases": 8,
+      "citation_hit_rate": 1.0,
+      "avg_citation_count": 3.75,
+      "details": [
+        {
+          "id": "case_doctor_zh_001",
+          "citation_count": 6
+        },
+        {
+          "id": "case_doctor_zh_002",
+          "citation_count": 3
+        },
+        {
+          "id": "case_student_zh_001",
+          "citation_count": 5
+        },
+        {
+          "id": "case_researcher_zh_001",
+          "citation_count": 4
+        },
+        {
+          "id": "case_doctor_en_001",
+          "citation_count": 2
+        },
+        {
+          "id": "case_student_en_001",
+          "citation_count": 2
+        },
+        {
+          "id": "case_researcher_en_001",
+          "citation_count": 1
+        },
+        {
+          "id": "case_doctor_zh_003",
+          "citation_count": 7
+        }
+      ]
+    }
+  ]
+}
