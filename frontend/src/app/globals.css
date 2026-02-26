@@ -1,0 +1,81 @@
+﻿:root {
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --ink: #1f2937;
+  --accent: #0f766e;
+  --muted: #6b7280;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "PingFang SC", sans-serif;
+  background: radial-gradient(circle at top right, #dff6f0, var(--bg) 40%);
+  color: var(--ink);
+}
+
+main {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+pre {
+  white-space: pre-wrap;
+}
+
+.demo-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.demo-chip {
+  border: 1px solid #c9d7d4;
+  background: #f8fffc;
+  color: #114640;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.resp-section {
+  margin-bottom: 10px;
+}
+
+.resp-section h4 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  color: #124944;
+}
+
+.resp-section ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.resp-section .source {
+  color: var(--muted);
+  font-size: 12px;
+}
