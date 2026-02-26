@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medical-rag-agent-backend"
+version = "0.1.0"
+description = "Backend for bilingual medical RAG agent"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.116.0",
+  "uvicorn>=0.35.0",
+  "pydantic>=2.11.0",
+  "pydantic-settings>=2.10.0",
+  "httpx>=0.28.0",
+  "requests>=2.32.0",
+  "pyjwt>=2.10.1",
+  "langchain>=0.3.27",
+  "langgraph>=0.6.6"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.4.2",
+  "pytest-cov>=6.2.1"
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
